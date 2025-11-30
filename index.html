@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Clock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- THEME SWITCH ICONS -->
+    <div class="theme-box">
+        <button onclick="setTheme('light')" title="Light Theme">☀️</button>
+        <button onclick="setTheme('dark')" title="Dark Theme">🌙</button>
+        <button onclick="setTheme('neon')" title="Neon Theme">💧</button>
+        <button onclick="setTheme('cyber')" title="Cyberpunk Theme">💀</button>
+    </div>
+
+    <!-- CLOCK SWITCH BUTTONS -->
+    <div class="switch-box">
+        <button onclick="showClock('digital')">Digital</button>
+        <button onclick="showClock('neon')">Neon</button>
+        <button onclick="showClock('flip')">Flip</button>
+        <button onclick="showClock('analog')">Analog</button>
+    </div>
+
+    <!-- DIGITAL CLOCK -->
+    <div id="digital" class="clock active">
+        <div id="digital-clock">00:00:00</div>
+    </div>
+
+    <!-- NEON CLOCK -->
+    <div id="neon" class="clock">
+        <div id="neon-clock">00:00:00</div>
+        <div id="neon-ampm">AM</div>
+    </div>
+
+    <!-- FLIP CLOCK -->
+    <div id="flip" class="clock">
+        <div class="flip-box">
+            <span id="flip-time">00:00:00</span>
+        </div>
+    </div>
+
+    <!-- ANALOG CLOCK -->
+    <div id="analog" class="clock">
+        <div class="analog-circle">
+            <div class="hand hour"></div>
+            <div class="hand minute"></div>
+            <div class="hand second"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

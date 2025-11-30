@@ -1,0 +1,149 @@
+/* BODY DEFAULT */
+body {
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Poppins, sans-serif;
+    color: white;
+    transition: background 0.5s, color 0.5s;
+}
+
+/* CLOCK SWITCH BUTTONS */
+.switch-box button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: cyan;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+}
+.switch-box { margin-bottom: 25px; }
+.switch-box button:hover { background: #00eeee; }
+
+/* CLOCK DISPLAY SYSTEM */
+.clock { display: none; }
+.clock.active { display: block; animation: fade 0.4s; }
+
+@keyframes fade {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* DIGITAL CLOCK */
+#digital-clock {
+    font-size: 6rem;
+    letter-spacing: 5px;
+}
+
+/* NEON CLOCK */
+#neon-clock {
+    font-size: 6rem;
+    color: cyan;
+    text-shadow: 0 0 20px cyan;
+}
+#neon-ampm { text-align: center; font-size: 2rem; }
+
+/* FLIP CLOCK */
+.flip-box {
+    background: black;
+    padding: 20px 40px;
+    font-size: 5rem;
+    border-radius: 10px;
+    box-shadow: inset 0 0 20px cyan;
+}
+
+/* ANALOG CLOCK */
+.analog-circle {
+    width: 250px;
+    height: 250px;
+    border: 6px solid cyan;
+    border-radius: 50%;
+    position: relative;
+}
+.hand {
+    height: 4px;
+    width: 50%;
+    background: white;
+    position: absolute;
+    top: 50%;
+    transform-origin: right;
+}
+.hand.second { background: red; }
+
+/* THEME BUTTONS (ICON) */
+.theme-box {
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 330px;
+}
+.theme-box button {
+    height: 45px;
+    width: 45px;
+    font-size: 22px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.18);
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: transform .2s, background .3s;
+}
+.theme-box button:hover {
+    transform: scale(1.15);
+    background: rgba(255,255,255,0.35);
+}
+
+/* ---------------- THEMES ---------------- */
+
+body.light {
+    background: #f2f2f2;
+    color: #222;
+}
+
+body.dark {
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color: white;
+}
+
+body.neon {
+    background: linear-gradient(135deg,#000428,#004e92);
+    color: cyan;
+}
+
+body.cyber {
+    background: linear-gradient(135deg,#140013,#33002f,#ff008c);
+    color: #ff00ff;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    #digital-clock,
+    #neon-clock {
+        font-size: 3.5rem;
+    }
+
+    .flip-box {
+        padding: 10px 20px;
+        font-size: 3rem;
+    }
+
+    .analog-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .theme-box button {
+        height: 38px;
+        width: 38px;
+        font-size: 18px;
+    }
+}
